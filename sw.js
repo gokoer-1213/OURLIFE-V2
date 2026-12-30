@@ -1,4 +1,4 @@
-const CACHE='ol2-830b55f3bead',FILES=["./","./assets/fraunces-latin-600-normal-3aH1UR1I.woff","./assets/fraunces-latin-600-normal-BAyo8ngR.woff2","./assets/index-BkKSOOhf.css","./assets/index-BoVg2-So.js","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const CACHE='ol2-70bbb56b6a59',FILES=["./","./assets/fraunces-latin-600-normal-3aH1UR1I.woff","./assets/fraunces-latin-600-normal-BAyo8ngR.woff2","./assets/index-BkKSOOhf.css","./assets/index-iIN9YF-d.js","./icon-180.png","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ol2-')&&x!==CACHE).map(x=>caches.delete(x))))));
 self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)))});
